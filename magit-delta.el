@@ -164,7 +164,8 @@ https://github.com/dandavison/delta"
   "Call delta on buffer contents and convert ANSI escape sequences to overlays.
 
 The input buffer contents are expected to be raw git output."
-  (unless (and magit-delta-max-size (> (point-max) magit-delta-max-size))
+  (unless (or (and magit-delta-max-size (> (point-max) magit-delta-max-size))
+              (eq current-minibuffer-command 'magit-log-buffer-file))
     (apply #'call-process-region
            (point-min) (point-max)
            magit-delta-delta-executable t t nil (magit-delta--make-delta-args))
